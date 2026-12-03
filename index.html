@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKYWAY VISA — Xalqaro Parvozlar va Viza Markazi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Orqa fondagi yulduz va bulut chiziqlari -->
+  <div class="sky-atmosphere" aria-hidden="true">
+    <span class="contrail c1"></span>
+    <span class="contrail c2"></span>
+    <span class="contrail c3"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="SKYWAY VISA bosh sahifa">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 68" width="235" height="56" fill="none">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="55%" stop-color="#60a5fa" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#f97316" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(6, 7)">
+            <rect x="0" y="0" width="54" height="54" rx="16" fill="#0b1528" stroke="url(#skyGrad)" stroke-width="2" />
+            <circle cx="27" cy="27" r="16" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.4" stroke-dasharray="3 3" />
+            <ellipse cx="27" cy="27" rx="16" ry="7.5" transform="rotate(-24 27 27)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.2" />
+            <path d="M14 31L23 28L33 14L37 16L31 27L41 25L44 28L33 33L36 40L32 41L27 34L17 36L14 31Z" fill="url(#skyGrad)" />
+          </g>
+          <text x="72" y="35" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="0.6" fill="#f8fafc">
+            SKYWAY <tspan fill="url(#goldGrad)">VISA</tspan>
+          </text>
+          <text x="73" y="52" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.4" fill="#94a3b8">
+            GLOBAL FLIGHTS &amp; VISAS
+          </text>
+        </svg>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#destinations">Davlatlar</a>
+        <a href="#process">Jarayon</a>
+        <button type="button" class="book-top-btn" id="openModalTopBtn">Viza &amp; Chipta</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill">
+          <span class="pulse-dot"></span>
+          Xalqaro reyslar va tezkor viza ko‘magi
+        </div>
+        <h1>
+          Dunyo bo‘ylab <span>oson parvoz</span> va ishonchli viza
+        </h1>
+        <p>
+          <strong>SKYWAY VISA</strong> orqali Yevropa, Osiyo, Yaqin Sharq va Shimoliy Amerika
+          davlatlariga qulay samolyot reyslarini tanlang, viza muddatlarini tekshiring va
+          safaringizni bir joyda rejalashtiring.
+        </p>
+        <div class="hero-actions">
+          <a href="#destinations" class="btn btn-gold">Davlatlar va reyslar</a>
+          <button type="button" class="btn btn-glass" id="openModalHeroBtn">Ariza qoldirish</button>
+        </div>
+      </div>
+
+      <!-- Animatsiyali parvoz radar / samolyot kartasi -->
+      <div class="flight-stage">
+        <div class="radar-ring r1"></div>
+        <div class="radar-ring r2"></div>
+
+        <svg class="flight-path-svg" viewBox="0 0 360 240" fill="none">
+          <path
+            id="routeCurve"
+            d="M 42 185 Q 185 35 318 95"
+            stroke="url(#routeGrad)"
+            stroke-width="2.5"
+            stroke-dasharray="6 6"
+          />
+          <defs>
+            <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#fbbf24" />
+            </linearGradient>
+          </defs>
+          <circle cx="42" cy="185" r="6" fill="#38bdf8" />
+          <circle cx="318" cy="95" r="6" fill="#fbbf24" />
+
+          <!-- Harakatlanuvchi samolyot -->
+          <g class="plane-along-path">
+            <path d="M-11 -2 L-3 -2 L5 -11 L8 -10 L3 -1 L12 -3 L14 0 L3 4 L6 11 L2 12 L-2 5 L-11 7 Z" fill="#ffffff" />
+          </g>
+        </svg>
+
+        <div class="flight-telemetry">
+          <div class="telemetry-item">
+            <span class="label">Yo‘nalish</span>
+            <strong id="liveRoute">TAS → DXB → IST</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="label">Parvoz holati</span>
+            <strong class="status-ok">Faol • On-Time</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="label">Viza ko‘rigi</span>
+            <strong>3–10 ish kuni</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Davlatlar va Samolyot Reyslari Katalogi -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Davlatlar va samolyot reyslari</h2>
+          <p class="section-sub">Mintaqa bo‘yicha saralang yoki davlat/shahar nomini qidiring</p>
+        </div>
+
+        <div class="controls-bar">
+          <input type="text" id="destSearch" class="search-input" placeholder="Masalan: Dubay, Tokio, London..." />
+          <div class="region-tabs" id="regionTabs">
+            <button type="button" class="tab-btn active" data-region="all">Barchasi</button>
+            <button type="button" class="tab-btn" data-region="asia">Osiyo</button>
+            <button type="button" class="tab-btn" data-region="europe">Yevropa</button>
+            <button type="button" class="tab-btn" data-region="america">Amerika</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="destinations-grid" id="destinationsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Jarayon bosqichlari -->
+  <section class="section process-section" id="process">
+    <div class="container">
+      <h2>Qanday ishlaydi?</h2>
+      <div class="process-grid">
+        <article class="process-card">
+          <span class="step-num">01</span>
+          <h3>Davlat va reysni tanlang</h3>
+          <p>Kerakli mamlakat, aviakompaniya va viza talablarini solishtiring.</p>
+        </article>
+        <article class="process-card">
+          <span class="step-num">02</span>
+          <h3>Hujjat va chiptani moslang</h3>
+          <p>Parvoz sanalari va viza arizasi uchun zarur ma’lumotlarni tayyorlang.</p>
+        </article>
+        <article class="process-card">
+          <span class="step-num">03</span>
+          <h3>Havoga ko‘tariling</h3>
+          <p>Tasdiqlangan reys va viza ma’lumotlari bilan safarga xotirjam chiqing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 SKYWAY VISA. Barcha huquqlar himoyalangan.</p>
+      <p>info@skywayvisa.uz • +998 71 200 45 67</p>
+    </div>
+  </footer>
+
+  <!-- Bron va Viza So'rovi Modal Oynasi -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Viza va chipta so‘rovi</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Yopish">✕</button>
+      </div>
+      <form id="bookingForm" class="modal-form">
+        <label>
+          Yo‘nalish / Davlat
+          <input type="text" id="formDestination" required placeholder="Masalan: BAA (Dubay)" />
+        </label>
+        <label>
+          Yo‘lovchi ismi-sharifi
+          <input type="text" id="formName" required placeholder="Ism Familiya" />
+        </label>
+        <div class="two-col">
+          <label>
+            Telefon raqam
+            <input type="tel" id="formPhone" required placeholder="+998 90 123 45 67" />
+          </label>
+          <label>
+            Safar sanasi
+            <input type="date" id="formDate" required />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-gold full-w">So‘rovni yuborish</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
